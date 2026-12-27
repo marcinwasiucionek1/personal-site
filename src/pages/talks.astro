@@ -3,6 +3,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
+import Timeline from '../components/Timeline.astro';
+
 const talks = [
 	{
 		date: '2024-12-06',
@@ -35,8 +37,6 @@ const talks = [
 			'Advanced GitLab pipelines labs for more than 15 developers. Topics covered included different pipeline architectures, advanced optimization techniques, security and infrastructure.',
 	},
 ].sort((first, second) => second.date.localeCompare(first.date));
-
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <!doctype html>
@@ -48,75 +48,8 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZon
 		<Header />
 		<main>
 			<h1>Talks</h1>
-			<ol class="timeline" role="list">
-				{talks.map(({ date, title, description }) => (
-					<li>
-						<time datetime={date}>{dateFormat.format(new Date(date))}</time>
-						<details>
-							<summary>{title}</summary>
-							<p>{description}</p>
-						</details>
-					</li>
-				))}
-			</ol>
+			<Timeline entries={talks} />
 		</main>
 		<Footer />
 	</body>
 </html>
-
-<style>
-	.timeline {
-		list-style: none;
-		margin: 1.75rem 0 0;
-		padding: 0;
-	}
-
-	.timeline li {
-		position: relative;
-		padding-inline-start: 1.5rem;
-		padding-bottom: 1.5rem;
-		border-inline-start: 2px solid var(--color-olive);
-	}
-
-	.timeline li:last-child {
-		padding-bottom: 0;
-	}
-
-	.timeline li::before {
-		content: '';
-		position: absolute;
-		inset-block-start: 0.65rem;
-		inset-inline-start: -7px;
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		background: var(--color-terracotta);
-	}
-
-	time {
-		display: block;
-		margin-bottom: 0.35rem;
-		font-size: 0.85em;
-	}
-
-	details {
-		background: var(--color-sand);
-		border-radius: 8px;
-	}
-
-	summary {
-		padding: 0.75rem 1rem;
-		cursor: pointer;
-		font-weight: 700;
-		line-height: 1.35;
-	}
-
-	summary:focus-visible {
-		border-radius: 8px;
-	}
-
-	details p {
-		margin: 0;
-		padding: 0 1rem 1rem;
-	}
-</style>
