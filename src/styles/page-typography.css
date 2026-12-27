@@ -1,0 +1,32 @@
+main a.primary {
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	border-radius: 8px;
+	background: var(--color-green);
+	color: var(--color-ivory);
+	font-weight: bold;
+	text-decoration: none;
+}
+
+main a.primary:hover {
+	text-decoration: underline;
+}
+
+main h1 {
+	margin: 0;
+	font-size: clamp(1rem, 5vw, 3rem);
+}
+
+main h2 {
+	margin-top: 2.5rem;
+	font-size: 1.8em;
+}
+
+main h3 {
+	margin-top: 1.5rem;
+	font-size: 1.3em;
+}
+
+main h3 + p {
+	margin-top: 0;
+}

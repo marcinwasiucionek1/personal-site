@@ -1,0 +1,32 @@
+---
+import { existsSync } from 'node:fs';
+import { SITE_TITLE } from '../consts';
+
+const profilePhoto = import.meta.env.PROFILE_PHOTO_URL?.trim() ||
+	(existsSync('public/profile-photo.jpg') ? '/profile-photo.jpg' : undefined);
+---
+
+<div class="profile-intro">
+	{profilePhoto && (
+		<img class="profile-photo" src={profilePhoto} alt={SITE_TITLE} width="832" height="832" />
+	)}
+	<h1><slot /></h1>
+</div>
+
+<style>
+	.profile-intro {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.75rem, 4vw, 2rem);
+		margin-bottom: 1rem;
+	}
+
+	.profile-photo {
+		display: block;
+		width: clamp(5rem, 22vw, 12rem);
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 50%;
+	}
+</style>
