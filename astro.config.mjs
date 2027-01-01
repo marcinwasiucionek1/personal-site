@@ -3,8 +3,11 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
+const site = new URL(process.env.SITE_URL || 'https://marcinwasiucionek.com/');
+
 export default defineConfig({
-	site: process.env.SITE_URL || 'https://marcinwasiucionek.com/',
+	site: site.origin,
+	base: site.pathname,
 	integrations: [sitemap()],
 	fonts: [
 		{

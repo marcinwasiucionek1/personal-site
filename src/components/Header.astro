@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../sitePath';
 import { profile } from '../profile';
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
@@ -7,13 +8,13 @@ import HeaderLink from './HeaderLink.astro';
 <header>
 	<nav>
 		<h2>
-			<a href="/">{SITE_TITLE}</a>
+			<a href={sitePath('/')}>{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-			<HeaderLink href="/talks">Talks</HeaderLink>
-			<HeaderLink href="/contact">Work with me</HeaderLink>
+			<HeaderLink href={sitePath('/')}>Home</HeaderLink>
+			<HeaderLink href={sitePath('/about/')}>About</HeaderLink>
+			<HeaderLink href={sitePath('/talks/')}>Talks</HeaderLink>
+			<HeaderLink href={sitePath('/contact/')}>Work with me</HeaderLink>
 		</div>
 		<div class="social-links">
 			<a href={profile.linkedin} target="_blank">

@@ -1,8 +1,9 @@
 ---
+import { sitePath } from '../sitePath';
 import { SITE_TITLE } from '../consts';
 import { profile } from '../profile';
 
-const home = new URL('/', Astro.site ?? Astro.url);
+const home = new URL(sitePath('/'), Astro.site ?? Astro.url);
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': 'ProfilePage',

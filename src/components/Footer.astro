@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../sitePath';
 import { profile } from '../profile';
 const today = new Date();
 ---
@@ -6,7 +7,7 @@ const today = new Date();
 <footer>
 	&copy; {today.getFullYear()} Marcin Wasiucionek. All rights reserved.
 	<div class="footer-policy">
-		<a href="/privacy">Privacy policy</a>
+		<a href={sitePath('/privacy/')}>Privacy policy</a>
 	</div>
 	<div class="social-links">
 		<a href={profile.linkedin} target="_blank">
