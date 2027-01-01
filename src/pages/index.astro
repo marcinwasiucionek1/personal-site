@@ -1,0 +1,89 @@
+---
+import { profile } from '../profile';
+import ProfileIntro from '../components/ProfileIntro.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import '../styles/page-typography.css';
+
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description="Marcin Wasiucionek leads platform engineering and DevSecOps teams that help developers deliver software faster, more reliably and securely." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<ProfileIntro>Hi, I'm Marcin!</ProfileIntro>
+			<p><strong>Engineering leader in DevSecOps/Platform Engineering </strong></p>
+			<p>
+				I build and lead engineering teams that help organizations deliver software faster,
+				more reliably and securely.
+			</p>
+			<p>
+				I connect business priorities with engineering capabilities, create environments where
+				people can thrive and help organizations get more value from technology investments.
+			</p>
+			<div class="actions">
+				<a class="primary" href="/about">Learn more</a>
+				<a class="primary" href="/talks">Explore my talks</a>
+				<a class="primary" href="/contact">Work with me</a>
+			</div>
+
+			<h2 id="how-i-can-help">How I can help</h2>
+			<h3>Lead and grow engineering teams</h3>
+			<p>
+				I build teams with clear direction, strong ownership and a culture of trust. I help
+				engineers grow and deliver outstanding results. I work
+				closely with senior leadership and engineering teams to align priorities with
+				business goals.
+			</p>
+
+			<h3>Improve developer productivity</h3>
+			<p>
+				I lead the development of Internal Developer Platforms that make engineers' everyday
+				work easier. I treat the platform as a product, focusing on Developer Experience, self-service
+				capabilities and automation that reduces operational overhead and accelerates software delivery.
+			</p>
+
+			<h3>Make secure software delivery the default</h3>
+			<p>
+				I help organizations integrate security into the way they build and operate software.
+				Through automation, secure defaults and practical guardrails, I make it easier for
+				engineering teams to deliver securely while maintaining their pace of work and innovation.
+			</p>
+
+			<h2>Beyond my day-to-day work</h2>
+			<p>
+				I enjoy sharing knowledge through hands-on workshops, speaking at conferences and helping engineers better
+				understand platform engineering and security.
+			</p>
+			<ul>
+				<li><a href="/talks">My talks</a> &mdash; Explore my conference presentations and workshops.</li>
+				<li><a href={profile.github}>GitHub</a> &mdash; Take a look at my technical projects.</li>
+			</ul>
+
+			<h2 id="work-with-me">Let's work together</h2>
+			<p>
+				Are you looking for a leader to grow your engineering team, establish a platform
+				engineering capability or strengthen your software security practices?
+			</p>
+			<p>I'd love to hear about your challenges and explore how I can help!</p>
+			<a class="primary" href={profile.linkedin}>Contact me on LinkedIn</a>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+	}
+
+</style>
