@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
+import { profile } from '../profile';
 
 const title = 'Privacy Policy';
 const description = 'How this website handles personal data and how to exercise your privacy rights.';
@@ -37,14 +38,14 @@ const description = 'How this website handles personal data and how to exercise 
 
 			<h2>Personal Information</h2>
 			<p>This website does not provide user accounts, registration, or contact forms.</p>
-			<p>If you contact me by email, I will use the information you provide to respond to your message.</p>
+			<p>If you contact me on LinkedIn, I will use the information you provide to respond to your message.</p>
 
 			<h2>Your Rights</h2>
 			<p>
 				Depending on applicable data protection laws, you may have rights to access,
 				correct, or request deletion of your personal information.
 			</p>
-			<p>For privacy-related inquiries, please contact me at [your email address].</p>
+			<p>For privacy-related inquiries, please <a href={profile.linkedin}>contact me on LinkedIn</a>.</p>
 
 			<hr />
 
