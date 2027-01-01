@@ -1,0 +1,25 @@
+---
+import { SITE_TITLE } from '../consts';
+import { profile } from '../profile';
+
+const home = new URL('/', Astro.site ?? Astro.url);
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	url: new URL(Astro.url.pathname, home),
+	mainEntity: {
+		'@type': 'Person',
+		'@id': new URL('#person', home),
+		name: SITE_TITLE,
+		url: home,
+		image: profile.photo ? new URL(profile.photo, home) : undefined,
+		jobTitle: profile.jobTitle,
+		worksFor: { '@type': 'Organization', name: profile.employer },
+		knowsAbout: profile.knowsAbout,
+		sameAs: [profile.linkedin, profile.github],
+	},
+};
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json}></script>

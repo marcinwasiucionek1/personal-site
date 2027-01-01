@@ -1,4 +1,5 @@
 ---
+import { profile } from '../profile';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -47,7 +48,7 @@ import '../styles/page-typography.css';
 				so far have covered mostly Kubernetes security and GitLab pipelines but are not limited to these topics.
 			</p>
 
-			<a class="primary" href="https://www.linkedin.com/in/marcin-wasiucionek/">Contact me on LinkedIn</a>
+			<a class="primary" href={profile.linkedin}>Contact me on LinkedIn</a>
 			<p>A few lines about your team, the decision you're facing and your timing are enough to start.</p>
 		</main>
 		<Footer />

@@ -1,4 +1,5 @@
 ---
+import { profile } from '../profile';
 import ProfileIntro from '../components/ProfileIntro.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
@@ -62,7 +63,7 @@ import '../styles/page-typography.css';
 			</p>
 			<ul>
 				<li><a href="/talks">My talks</a> &mdash; Explore my conference presentations and workshops.</li>
-				<li><a href="https://github.com/marcinwasiucionek1">GitHub</a> &mdash; Take a look at my technical projects.</li>
+				<li><a href={profile.github}>GitHub</a> &mdash; Take a look at my technical projects.</li>
 			</ul>
 
 			<h2 id="work-with-me">Let's work together</h2>
@@ -71,7 +72,7 @@ import '../styles/page-typography.css';
 				engineering capability or strengthen your software security practices?
 			</p>
 			<p>I'd love to hear about your challenges and explore how I can help!</p>
-			<a class="primary" href="https://www.linkedin.com/in/marcin-wasiucionek/">Contact me on LinkedIn</a>
+			<a class="primary" href={profile.linkedin}>Contact me on LinkedIn</a>
 		</main>
 		<Footer />
 	</body>

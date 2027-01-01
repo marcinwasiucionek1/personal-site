@@ -1,15 +1,17 @@
 ﻿---
+import { profile } from '../profile';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ProfileIntro from '../components/ProfileIntro.astro';
+import PersonSchema from '../components/PersonSchema.astro';
 import Timeline from '../components/Timeline.astro';
 import '../styles/page-typography.css';
 
 const career = [
 	{
 		date: '2024-06', end: 'Present',
-		title: 'Statkraft — Lead DevSecOps Engineer',
+		title: `${profile.employer} — ${profile.jobTitle}`,
 		description: [
 			'Lead a DevSecOps team supporting more than 20 engineering teams.',
 			'Worked with stakeholders to define our DevSecOps strategy.',
@@ -73,6 +75,7 @@ const career = [
 			title="About me"
 			description="How Marcin Wasiucionek approaches platform engineering, secure software delivery, and engineering leadership."
 		/>
+		<PersonSchema />
 	</head>
 	<body>
 		<Header />
@@ -178,7 +181,7 @@ const career = [
 					If you'd like to exchange ideas, discuss engineering challenges or explore
 					opportunities to work together, feel free to reach out!
 				</p>
-				<a class="primary" href="https://www.linkedin.com/in/marcin-wasiucionek/">Contact me on LinkedIn</a>
+				<a class="primary" href={profile.linkedin}>Contact me on LinkedIn</a>
 			</section>
 		</main>
 		<Footer />

@@ -1,9 +1,8 @@
 ---
-import { existsSync } from 'node:fs';
+import { profile } from '../profile';
 import { SITE_TITLE } from '../consts';
 
-const profilePhoto = import.meta.env.PROFILE_PHOTO_URL?.trim() ||
-	(existsSync('public/profile-photo.jpg') ? '/profile-photo.jpg' : undefined);
+const profilePhoto = profile.photo;
 ---
 
 <div class="profile-intro">
